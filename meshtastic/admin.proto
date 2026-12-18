@@ -227,6 +227,26 @@ message AdminMessage {
      * Used to verify the integrity of the firmware before applying an update.
      */
     bytes ota_hash = 2;
+
+    /*
+     * Optional center frequency in Hz for GFSK OTA mode (0 = auto-select quiet regional slot).
+     */
+    uint32 freq_hz = 3;
+
+    /*
+     * Optional channel bandwidth in kHz for GFSK OTA mode (0 = auto, 250 = narrow/80k, 500 = wide/250k).
+     */
+    uint32 bw_khz = 4;
+  }
+
+  /*
+   * Response to an OTAEvent (e.g. OTA_GFSK) with derived auth key and resolved RF parameters.
+   */
+  message OTAResponse {
+    bytes auth_key = 1;
+    uint32 target_id = 2;
+    uint32 freq_hz = 3;
+    uint32 bw_khz = 4;
   }
 
   /*
@@ -578,6 +598,11 @@ message AdminMessage {
      * locate the node. Ignored on builds without RTTTL support.
      */
     bool play_ringtone_request = 105;
+
+    /*
+     * Response to an OTA_GFSK request with derived auth key and resolved RF parameters
+     */
+    OTAResponse ota_response = 106;
   }
 }
 
@@ -725,6 +750,11 @@ enum OTAMode {
    * Reboot into OTA mode for WiFi firmware update
    */
   OTA_WIFI = 2;
+
+  /*
+   * Reboot into GFSK OTA bootloader (nRF52840)
+   */
+  OTA_GFSK = 3;
 }
 
 /*

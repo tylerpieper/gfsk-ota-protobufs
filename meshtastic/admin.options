@@ -3,6 +3,7 @@
 *AdminMessage.session_passkey max_size:8
 
 *AdminMessage.OTAEvent.ota_hash max_size:32
+*AdminMessage.OTAResponse.auth_key max_size:16
 
 *AdminMessage.InputEvent.event_code int_size:8
 *AdminMessage.InputEvent.kb_char int_size:8
